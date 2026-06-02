@@ -1,0 +1,48 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = "erdem23302330/business-api_lk"
+        DEPLOYMENT_NAME = "business-api-deployment"
+        CONTAINER_NAME = "business-api"
+        DOCKER_CONFIG = "/var/jenkins_home/.docker"
+    }
+
+    stages {
+        stage('Build & Push') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-credentials',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+                    sh """
+                        mkdir -p /var/jenkins_home/.docker
+                        echo '{"auths":{"https://index.docker.io/v1/":{"auth":"'"\$(echo -n ${DOCKER_USER}:${DOCKER_PASS} | base64 -w 0)"'"}}}' > /var/jenkins_home/.docker/config.json
+                        executor \
+                        --context=dir:///var/jenkins_home/workspace/business-api-pipeline \
+                        --dockerfile=/var/jenkins_home/workspace/business-api-pipeline/Dockerfile \
+                        --destination=${IMAGE_NAME}:${BUILD_NUMBER} \
+                        --destination=${IMAGE_NAME}:latest \
+                        --cache=false
+                    """
+                }
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh "kubectl set image deployment/${DEPLOYMENT_NAME} ${CONTAINER_NAME}=${IMAGE_NAME}:${BUILD_NUMBER}"
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline başarıyla tamamlandı!'
+        }
+        failure {
+            echo 'Pipeline başarısız oldu!'
+        }
+    }
+}

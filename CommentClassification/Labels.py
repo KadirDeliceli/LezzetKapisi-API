@@ -1,0 +1,1 @@
+LABELS=["hijyen","kurye","kotu_lezzet","porsiyon","eksik_urun","fiyat_problemi","genel_olumlu","belirsiz"]

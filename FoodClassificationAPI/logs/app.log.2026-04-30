@@ -1,0 +1,6 @@
+2026-05-29 14:49:04,856 - ERROR - food_image1485776204174691861.jpg | image file is truncated (1 bytes not processed)
+2026-05-29 14:49:09,889 - ERROR - food_image8603027500976859309.jpg | image file is truncated (1 bytes not processed)
+2026-05-29 14:50:03,579 - INFO -  food_image9114102801227745928.jpg | cls: [14]
+2026-05-29 14:50:27,695 - INFO -  food_image5264059596368063631.jpg | cls: [14]
+2026-05-29 14:52:05,956 - INFO -  food_image1998127727720700747.jpg | cls: [5, 1]
+2026-05-29 15:01:32,251 - INFO -  food_image5450869480070634145.jpg | cls: [14]

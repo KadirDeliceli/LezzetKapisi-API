@@ -1,0 +1,7 @@
+2026-05-30 20:51:45,036 - INFO -  hi | cls: [7]
+2026-05-30 20:51:45,931 - INFO -  yemekler çok iyiydi | cls: [6]
+2026-05-30 20:51:46,877 - INFO -  tuvaletler temiz değildi | cls: [7]
+2026-05-30 20:51:47,608 - INFO -  tuvaletler kirliydi | cls: [0]
+2026-05-30 21:06:03,757 - INFO -  yemekler iyiydi tuvaletler kirliydi | cls: [7]
+2026-05-30 21:06:04,407 - INFO -  kurye yavaş | cls: [1]
+2026-05-30 21:07:03,874 - INFO -  kirli | cls: [7]

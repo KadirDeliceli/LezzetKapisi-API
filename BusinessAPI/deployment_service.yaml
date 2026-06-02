@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: business-api-deployment
+  labels:
+    app: business-api
+    component: api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: business-api
+      component: api
+  template:
+    metadata:
+      labels:
+        app: business-api
+        component: api
+    spec:
+      containers:
+        - name: business-api
+          image: erdem23302330/business-api-bareer_lk
+          ports:
+            - containerPort: 8080
+          env:
+            - name: FIREBASE_CREDENTIAL_PATH
+              value: "/etc/firebase/firebase_connect.json"
+          volumeMounts:
+            - name: firebase-secret
+              mountPath: /etc/firebase
+              readOnly: true
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "500m"
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3
+      volumes:
+        - name: firebase-secret
+          secret:
+            secretName: firebase-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: business-api-service
+spec:
+  selector:
+    app: business-api
+    component: api
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP
